@@ -18,6 +18,8 @@ This project covers only the **desktop Fast Track Ultra**. The rackmount Ultra 8
 
 ## Project status
 
+**First release planned — v0.1.0, ASIO driver only.** MIDI follows in v0.2.0. The [roadmap](ROADMAP.md) targets a community release in v0.5.0 and simultaneous ASIO and Windows Audio in v1.0.0.
+
 | Area | Status |
 | --- | --- |
 | Windows x64 build | No automated build configured yet |
@@ -39,6 +41,14 @@ The prototype used libusbK to communicate with the interface. To keep playback s
 
 We still need to verify every physical channel, including S/PDIF, and measure end-to-end latency with an analog loopback cable. The 96-sample buffer represents 2 ms of audio at 48 kHz. The full round trip takes longer.
 
+## Architecture
+
+After one-time setup, powering on the interface should make ASIO and MIDI available automatically. The control panel is optional. Closing it must leave recording, playback and MIDI running. The proposed Windows service and standard Windows audio endpoints still need validation.
+
+- [Architecture overview](docs/architecture/overview.md) and [component contracts](docs/architecture/components.md)
+- [Planned repository layout](docs/architecture/repository-structure.md) and [architecture decision records](docs/decisions/README.md)
+- [Verification strategy](docs/testing/strategy.md) and [open-source references](docs/references/open-source-projects.md)
+
 ## What we plan to build
 
 This repository will bring together the Windows drivers, control panel and diagnostic tools for the interface.
@@ -48,7 +58,8 @@ This repository will bring together the Windows drivers, control panel and diagn
 | ASIO driver | Record and play back eight channels in a digital audio workstation (DAW), starting at 48 kHz. |
 | MIDI ports | Use MIDI IN and OUT from Windows applications while ASIO audio is running. |
 | Control panel | Check signal levels, set up independent headphone mixes, switch direct monitoring on or off and adjust the onboard effects. |
-| Windows system audio | Explore playback and recording in applications that use standard Windows audio devices. |
+| Windows Audio | Make playback and recording devices available to ordinary Windows applications. |
+| Multiclient audio | [v1.0.0 goal](docs/decisions/0010-multiclient-audio.md) — Record and monitor in a DAW through ASIO while Windows apps use the same interface, with MIDI active and the panel closed. |
 | Diagnostics | Check channel routing, measure round-trip latency and detect audio dropouts and lost MIDI messages. |
 
 ## How to help
