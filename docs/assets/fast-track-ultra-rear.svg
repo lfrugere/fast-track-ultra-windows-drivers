@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 332" width="1440" height="332" role="img" aria-labelledby="title description">
+  <title id="title">M-Audio Fast Track Ultra desktop interface, rear view</title>
+  <desc id="description">Rear panel from left to right with power and phantom power controls, six line outputs, USB, MIDI Out and In, S/PDIF In and Out, six line inputs and two inserts.</desc>
+  <!-- Original vector illustration for fast-track-ultra-windows-drivers.
+       SPDX-License-Identifier: CC-BY-4.0
+       CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+       Credit: Fast Track Ultra for Windows contributors. -->
+  <defs>
+    <linearGradient id="top" x2="0" y2="1">
+      <stop stop-color="#b8c5d5"/><stop offset=".18" stop-color="#77869e"/><stop offset=".6" stop-color="#49556b"/><stop offset="1" stop-color="#252e41"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#eff4ff"/><stop offset=".16" stop-color="#aebbd0"/><stop offset=".58" stop-color="#647085"/><stop offset=".9" stop-color="#a3afbf"/><stop offset="1" stop-color="#525c71"/>
+    </linearGradient>
+    <linearGradient id="plate" x2=".09" y2="1">
+      <stop stop-color="#293143"/><stop offset=".2" stop-color="#49546a"/><stop offset=".77" stop-color="#727e95"/><stop offset="1" stop-color="#545f75"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#111725" stop-opacity=".58"/><stop offset=".065" stop-color="#fff" stop-opacity=".04"/><stop offset=".27" stop-color="#a4b9d1" stop-opacity=".08"/><stop offset=".75" stop-color="#101829" stop-opacity=".11"/><stop offset=".94" stop-color="#c1ccdf" stop-opacity=".15"/><stop offset="1" stop-color="#202535" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#788393"/><stop offset=".25" stop-color="#f8fcff"/><stop offset=".45" stop-color="#b0bace"/><stop offset=".63" stop-color="#525e74"/><stop offset=".88" stop-color="#dfe7ed"/><stop offset="1" stop-color="#a2aab8"/>
+    </linearGradient>
+    <radialGradient id="well" cx=".55" cy=".8" r=".9">
+      <stop stop-color="#303645"/><stop offset="1" stop-color="#0b101b"/>
+    </radialGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#060e21" stop-opacity=".5"/><stop offset="1" stop-color="#060e21" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bezel" x2="0" y2="1">
+      <stop stop-color="#404b60"/><stop offset=".48" stop-color="#222b3c"/><stop offset="1" stop-color="#343e51"/>
+    </linearGradient>
+    <g id="jack">
+      <circle cy="2" r="31" fill="#a2afc4"/>
+      <circle r="31" fill="#0b101a" stroke="#1b2130" stroke-width="1.5"/>
+      <circle cy="1" r="26" fill="url(#well)" stroke="#404a5a" stroke-width="1.5"/>
+      <circle cy="2" r="20" fill="#060911" stroke="#0f1420" stroke-width="2"/>
+      <path d="M-19 9A21 21 0 0 1 15 -13" fill="none" stroke="#515967" stroke-width="2"/>
+      <path d="M17 16L13 19" stroke="#817965" stroke-width="2"/>
+    </g>
+    <g id="pair">
+      <use xlink:href="#jack" y="126"/><use xlink:href="#jack" y="214"/>
+      <g fill="#e1e9f8">
+        <path d="M-35 93H-12Q-28 100 -33 115A11 11 0 0 1 -35 93"/>
+        <path d="M-35 181H-12Q-28 188 -33 203A11 11 0 0 1 -35 181"/>
+      </g>
+    </g>
+    <g id="six">
+      <use xlink:href="#pair"/><use xlink:href="#pair" x="90"/><use xlink:href="#pair" x="180"/>
+      <g font-size="15" fill="#212b40">
+        <text x="-35" y="109">5</text><text x="55" y="109">3</text><text x="145" y="109">1</text>
+        <text x="-35" y="197">6</text><text x="55" y="197">4</text><text x="145" y="197">2</text>
+      </g>
+    </g>
+    <g id="din">
+      <circle cy="2" r="46" fill="#8491a8"/>
+      <circle r="46" fill="url(#well)" stroke="#293143" stroke-width="1.5"/>
+      <circle r="38" fill="#080b12" stroke="#434c59" stroke-width="1.5"/>
+      <circle r="32" fill="#2b3341"/>
+      <path d="M-7 29H7V37H-7Z" fill="#070a12"/>
+      <path d="M-14 -39Q0 -44 14 -39" stroke="#8f9aa9" fill="none" stroke-width="2"/>
+      <g fill="#070b13" stroke="#444d5e" stroke-width="1">
+        <circle cx="-21" r="5.5"/><circle cx="-15" cy="-15" r="5.5"/><circle cy="-21" r="5.5"/>
+        <circle cx="15" cy="-15" r="5.5"/><circle cx="21" r="5.5"/>
+      </g>
+    </g>
+    <g id="rca">
+      <circle cy="2" r="24" fill="#232936"/>
+      <circle r="23" fill="url(#metal)" stroke="#252d3b" stroke-width="2"/>
+      <circle r="18" fill="#f3a347" stroke="#9e6125" stroke-width="2"/>
+      <circle r="11" fill="#80451b"/><circle r="8" fill="#160f0c"/>
+      <path d="M-14 -4Q-10 -15 2 -14" fill="none" stroke="#ffda91" stroke-width="2"/>
+    </g>
+    <g id="push-button">
+      <circle cy="3" r="23" fill="#151c2a"/>
+      <circle r="21" fill="url(#metal)"/><circle cy="-2" r="17" fill="#d8e1eb"/>
+      <path d="M-13 -10Q0 -21 13 -10" stroke="white" opacity=".8" stroke-width="2" fill="none"/>
+    </g>
+  </defs>
+
+  <!-- Chassis -->
+  <ellipse cx="720" cy="298" rx="708" ry="31" fill="url(#shadow)"/>
+  <g fill="#161c27">
+    <rect x="134" y="280" width="64" height="24" rx="9"/>
+    <rect x="1242" y="280" width="64" height="24" rx="9"/>
+  </g>
+  <path d="M32 130Q32 95 60 71L103 36Q124 20 159 20H1281Q1316 20 1337 36L1380 71Q1408 95 1408 130Z" fill="url(#top)" stroke="#46516a" stroke-width="2"/>
+  <rect x="32" y="49" width="1376" height="245" rx="87" fill="url(#bezel)" stroke="#353d4e" stroke-width="3"/>
+  <rect x="39" y="56" width="1362" height="229" rx="80" fill="none" stroke="#718096" stroke-width="2"/>
+  <path d="M32 169H139M1301 169H1408" stroke="#111927" stroke-width="4"/>
+  <rect x="100" y="84" width="1240" height="177" rx="33" fill="url(#plate)" stroke="#111a2a" stroke-width="4"/>
+  <rect x="100" y="84" width="1240" height="177" rx="33" fill="url(#edge)" stroke="#8895a9" stroke-width="1.5"/>
+  <path d="M252 91V253M545 91V253M640 91V253M879 91V253M966 91V253M1244 91V253" stroke="#ccd5e5" stroke-width="1.5" opacity=".8"/>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#f4f8ff">
+    <!-- Power -->
+    <text x="178" y="108" font-size="13">48V Phantom</text>
+    <rect x="149" y="118" width="58" height="22" rx="4" fill="#0a101d" stroke="#8995ad"/>
+    <rect x="151" y="120" width="29" height="18" rx="2" fill="url(#well)" stroke="#111927"/>
+    <path d="M155 122V136M160 122V136M165 122V136M170 122V136M175 122V136" stroke="#5f6b80" stroke-width="2"/>
+    <text x="163" y="155" font-size="12">Off</text><text x="196" y="155" font-size="12">On</text>
+    <text x="136" y="192" font-size="13">Power</text>
+    <use xlink:href="#push-button" x="136" y="217"/>
+    <text x="215" y="197" font-size="13">5V DC</text>
+    <rect x="198" y="204" width="34" height="42" rx="3" fill="url(#well)" stroke="#202637" stroke-width="2"/>
+    <circle cx="215" cy="221" r="13" fill="#080d16" stroke="#4e576b"/>
+    <circle cx="215" cy="221" r="4" fill="url(#metal)"/>
+
+    <!-- Analog outputs -->
+    <use xlink:href="#six" x="307"/>
+    <text x="397" y="175">Outputs</text>
+
+    <!-- USB Type B -->
+    <rect x="559" y="93" width="67" height="62" rx="3" fill="#121a28"/>
+    <path d="M564 99H621V135L610 150H575L564 135Z" fill="url(#metal)" stroke="#717c8a" stroke-width="2"/>
+    <path d="M569 104H616V134L607 145H578L569 134Z" fill="#33343a" stroke="#dee1de" stroke-width="2"/>
+    <path d="M585 109V139M600 109V139" stroke="#d3ac64" stroke-width="4"/>
+    <rect x="574" y="116" width="37" height="16" rx="2" fill="#fcf5e3"/>
+    <text x="593" y="177">USB 2.0</text>
+    <g stroke="#edf4ff" stroke-width="2.5" fill="none">
+      <path d="M572 209H615M578 209L589 198H597M586 209L597 220H603"/>
+    </g>
+    <circle cx="571" cy="209" r="4.5"/><circle cx="598" cy="198" r="3.5"/>
+    <path d="M615 204L623 209L615 214ZM602 216H610V224H602Z"/>
+
+    <!-- MIDI and S/PDIF -->
+    <use xlink:href="#din" x="705" y="144"/><use xlink:href="#din" x="813" y="144"/>
+    <text x="705" y="210">Out</text><text x="813" y="210">In</text>
+    <path d="M705 217V232H733M813 217V232H785" fill="none" stroke="#dae2ef" stroke-width="2"/>
+    <text x="759" y="237">MIDI</text>
+    <use xlink:href="#rca" x="923" y="128"/><use xlink:href="#rca" x="923" y="211"/>
+    <text x="923" y="101" font-size="12">In</text><text x="923" y="175">S/PDIF</text>
+    <text x="923" y="250" font-size="12">Out</text>
+    <circle cx="879" cy="167" r="12" fill="url(#well)" stroke="#202738"/>
+    <path d="M874 162L884 172M884 162L874 172" stroke="#070d18" stroke-width="3"/>
+
+    <!-- Analog inputs and inserts -->
+    <use xlink:href="#six" x="1023"/>
+    <text x="1113" y="175">Inputs</text>
+    <use xlink:href="#pair" x="1295"/>
+    <text x="1260" y="109" fill="#212b40">1</text><text x="1260" y="197" fill="#212b40">2</text>
+    <text x="1295" y="175">Inserts</text>
+  </g>
+</svg>

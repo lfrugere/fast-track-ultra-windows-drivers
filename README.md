@@ -1,0 +1,73 @@
+# M-Audio Fast Track Ultra for Windows
+
+An independent community project to keep the **original Fast Track Ultra** working on Windows 11 x64. Our goal is to let musicians record, monitor through effects, and use external MIDI gear in the same session.
+
+![Front panel of the desktop Fast Track Ultra with four inputs, four gain knobs and two headphone outputs](docs/assets/fast-track-ultra.svg)
+
+![Rear panel with power controls, six line outputs, USB, MIDI, S/PDIF, six line inputs and two inserts](docs/assets/fast-track-ultra-rear.svg)
+
+*Desktop model · USB `0763:2080`*
+
+> **Planning stage.** This repository contains documentation only. There is no driver or installer to download yet. The [prototype results](#prototype-results) below come from a separate Windows 11 setup.
+
+## Is this your interface?
+
+In Windows Device Manager, open the device's **Properties → Details → Hardware Ids**. Look for an entry starting with `USB\VID_0763&PID_2080`.
+
+This project covers only the **desktop Fast Track Ultra**. The rackmount Ultra 8R, Fast Track Pro, C400 and C600 are outside its scope. Windows 11 x64 is the first target. Support for other Windows versions is undecided. Linux and macOS are outside the project scope.
+
+## Project status
+
+| Area | Status |
+| --- | --- |
+| Windows x64 build | No automated build configured yet |
+| Automated tests | No test suite configured yet |
+| Hardware testing | [Separate prototype tested in Waveform](#prototype-results) |
+| Releases | No driver or installer published |
+
+<!--
+Update the scope, status and test results as the project evolves.
+When CI runs on the default branch, replace the build and test placeholders
+with live badges linked to the relevant workflows. Keep hardware results separate.
+-->
+
+## Prototype results
+
+On one Windows 11 PC, Waveform recognized **eight ASIO inputs and eight outputs** at **48 kHz** with a **96-sample buffer**. We recorded an electric guitar, monitored it through a distortion effect and played the recording back through headphones. During audio playback, MIDI messages also made the round trip through a cable connecting MIDI OUT to MIDI IN.
+
+The prototype used libusbK to communicate with the interface. To keep playback synchronized with the hardware clock, it matched the number of audio frames in each outgoing USB packet (`0x01`) to the corresponding incoming packet (`0x81`).
+
+We still need to verify every physical channel, including S/PDIF, and measure end-to-end latency with an analog loopback cable. The 96-sample buffer represents 2 ms of audio at 48 kHz. The full round trip takes longer.
+
+## What we plan to build
+
+This repository will bring together the Windows drivers, control panel and diagnostic tools for the interface.
+
+| Component | Goal |
+| --- | --- |
+| ASIO driver | Record and play back eight channels in a digital audio workstation (DAW), starting at 48 kHz. |
+| MIDI ports | Use MIDI IN and OUT from Windows applications while ASIO audio is running. |
+| Control panel | Check signal levels, set up independent headphone mixes, switch direct monitoring on or off and adjust the onboard effects. |
+| Windows system audio | Explore playback and recording in applications that use standard Windows audio devices. |
+| Diagnostics | Check channel routing, measure round-trip latency and detect audio dropouts and lost MIDI messages. |
+
+## How to help
+
+If you own this model, tell us how you use it and which workflows matter to you. When opening an issue, include your Windows version and build, the firmware revision if known, your audio application and the connections you use.
+
+Reproducible test steps and USB traces are welcome. Remove serial numbers and personal information before sharing. Please keep proprietary drivers, firmware images and private recordings out of public reports.
+
+## Licensing
+
+| Material | License |
+| --- | --- |
+| Project source code, scripts and build files | [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`) |
+| Project documentation, including this README, and images | [Creative Commons Attribution 4.0 International](docs/LICENSE) (`CC-BY-4.0`) |
+
+You may share and adapt the documentation and images, including the [front](docs/assets/fast-track-ultra.svg) and [rear](docs/assets/fast-track-ultra-rear.svg) panel illustrations, for commercial or noncommercial purposes. Credit the Fast Track Ultra for Windows contributors, link to the [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/) and indicate any changes.
+
+Third-party components retain their own licenses.
+
+---
+
+This project is independent of M-Audio and Avid.
