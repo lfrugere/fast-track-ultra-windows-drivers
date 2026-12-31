@@ -1,5 +1,9 @@
 # M-Audio Fast Track Ultra for Windows
 
+[![Windows x64 ASIO tests on main](https://github.com/lfrugere/fast-track-ultra-windows-drivers/actions/workflows/build.yml/badge.svg?branch=main&event=push)](https://github.com/lfrugere/fast-track-ultra-windows-drivers/actions/workflows/build.yml?query=branch%3Amain+event%3Apush)
+[![Code license GPL-3.0-only](https://img.shields.io/badge/Code-GPL--3.0--only-blue)](LICENSE)
+[![Documentation and images license CC BY 4.0](https://img.shields.io/badge/Docs%20%26%20images-CC%20BY%204.0-00796B)](docs/LICENSE)
+
 An independent community project to keep the **original Fast Track Ultra** working on Windows 11 x64. Our goal is to let musicians record, monitor through effects, and use external MIDI gear in the same session.
 
 ![Front panel of the desktop Fast Track Ultra with four inputs, four gain knobs and two headphone outputs](docs/assets/fast-track-ultra.svg)
@@ -32,12 +36,6 @@ Extract the test ZIP and double-click **Install.cmd**. Setup checks the device a
 | Automated tests | Rust packet and ABI tests, Windows ASIO adapter, USB discovery and installer checks |
 | Hardware testing | [Separate prototype tested in Waveform](#prototype-results) |
 | Releases | No release yet. Publishing a release or pre-release triggers the Windows build and attaches the installer ZIP and SHA-256 checksum. |
-
-<!--
-Update the scope, status and test results as the project evolves.
-When CI runs on the default branch, replace the build and test placeholders
-with live badges linked to the relevant workflows. Keep hardware results separate.
--->
 
 ## Prototype results
 
