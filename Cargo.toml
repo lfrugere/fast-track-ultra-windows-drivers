@@ -1,0 +1,12 @@
+[workspace]
+resolver = "3"
+members = ["src/libs/audio", "src/libs/usb", "src/drivers/asio/engine"]
+
+[workspace.package]
+version = "0.1.0"
+license = "GPL-3.0-only"
+edition = "2024"
+
+[workspace.dependencies]
+ftu-audio = { path = "src/libs/audio" }
+ftu-usb = { path = "src/libs/usb" }

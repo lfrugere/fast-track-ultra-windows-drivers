@@ -2,7 +2,7 @@
 
 [Architecture](overview.md) · [Component contracts](components.md) · [ADR 0005](../decisions/0005-single-repository.md)
 
-**Target layout.** Only documentation, artwork and licenses exist at this stage. Add a directory when it has a purpose and content. The tree below is a map for contributors, not a list of available commands or build targets.
+**Target layout.** The first implementation covers the ASIO adapter, streaming engine, audio and USB libraries. The tree also shows planned components. See the [build guide](../build.md) for current commands.
 
 ```text
 fast-track-ultra-windows-drivers/
@@ -28,7 +28,6 @@ fast-track-ultra-windows-drivers/
 │   ├── integration/
 │   ├── fixtures/
 │   └── hardware/
-├── containers/
 ├── scripts/
 ├── installer/
 ├── .github/
@@ -79,11 +78,11 @@ These references identify behavior to preserve or review. Keep private recording
 | Path | Intended contents |
 | --- | --- |
 | `tests/` | Cross-component simulations, synthetic fixtures and physical test procedures. Keep unit tests next to their modules. |
-| `containers/` and `scripts/` | Pinned build environments and repeatable build, check and packaging steps. |
+| `scripts/` | Native Windows toolchain checks and repeatable build, check and packaging steps. |
 | `installer/` | Registration, ownership tracking, upgrade, rollback and uninstall logic. Keep development builds separate from installation. |
-| `.github/workflows/` | Automated checks and release packaging once implemented. |
+| `.github/workflows/` | Tests on branch pushes and pull requests. Build and attach the package when a release is published. |
 | `.local/`, `target/` and `dist/` | Private traces, compiler output and release staging respectively. Exclude all three from version control when introduced. |
 
-Future CMD entry points such as `build.cmd` and `test.cmd` are developer conveniences. Installation is separate. Everyday use requires no activation or deactivation scripts.
+Use `scripts\check.cmd --tests-only` for routine tests, `scripts\check.cmd` for a local DLL build and `scripts\package.cmd` for release packaging. Installation is separate. Everyday use requires no activation or deactivation scripts.
 
 Project code falls under [GPL-3.0-only](../../LICENSE). Project documentation and artwork fall under [CC BY 4.0](../LICENSE). Track upstream licenses separately as described in the [reference register](../references/open-source-projects.md).

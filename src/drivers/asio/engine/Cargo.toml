@@ -1,0 +1,11 @@
+[package]
+name = "ftu-asio-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[target.'cfg(windows)'.dependencies]
+ftu-usb.workspace = true

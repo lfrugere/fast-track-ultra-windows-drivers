@@ -18,6 +18,7 @@ These projects helped explain device behavior or suggest tests. The table distin
 
 ## Windows interfaces and dependencies
 
+- [Zadig](https://zadig.akeo.ie/) is an external USB setup tool. The [libwdi INF generator](https://github.com/pbatard/libwdi/blob/v1.5.1/libwdi/libwdi.c) can assign a new GUID for a device. The [libusbK INF template](https://github.com/pbatard/libwdi/blob/v1.5.1/libwdi/libusbk.inf.in) writes it to `DeviceInterfaceGUIDs`. See the [certificate policy](https://github.com/pbatard/libwdi/wiki/Certification-Practice-Statement). Neither Zadig nor libwdi is bundled.
 - [Steinberg ASIO SDK terms used by the prototype](https://github.com/audiosdk/asio/blob/496a0765b8bb9c26f764f22f9a9712a937177db2/common/LICENSE.txt). Use the GPLv3 option for applicable SDK files. Check embedded notices and trademark guidance at the selected revision.
 - [libusbK 3.1.0.0 BSD terms](https://github.com/mcuee/libusbk/blob/V3.1.0.0/libusbK/license/LICENSE-bsd.txt). The reference DLL and the installed USB driver are separate artifacts. Check the exact versions, component exceptions and redistribution notices before packaging.
 - [Microsoft MIDI](https://github.com/microsoft/MIDI). Check the API version and lifecycle of virtual ports. A working desktop bridge does not prove service-session compatibility.

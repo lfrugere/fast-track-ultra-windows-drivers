@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <?define DriverName="Fast Track Ultra ASIO 0.1.0" ?>
+  <?define ClassId="{8E516861-53A7-40F9-9330-3E1068DC423F}" ?>
+  <Product Id="{4D3F4896-06F0-4602-9A23-91DEB925772B}" Name="$(var.DriverName)" Version="0.1.0" Language="1033"
+           Manufacturer="Fast Track Ultra for Windows contributors"
+           UpgradeCode="{31E6B525-D0B2-4C04-A927-3B0CAF4280D6}">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine" />
+    <MediaTemplate EmbedCab="yes" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="ARPNOREPAIR" Value="1" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/lfrugere/fast-track-ultra-windows-drivers" />
+    <Property Id="WINDOWSBUILD">
+      <RegistrySearch Id="OsBuild" Root="HKLM" Win64="yes" Type="raw"
+                      Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion" Name="CurrentBuildNumber" />
+    </Property>
+    <Condition Message="This driver requires Windows 11 x64.">
+      Installed OR (VersionNT64 AND Msix64 AND WINDOWSBUILD &gt;= 22000 AND MsiNTProductType = 1)
+    </Condition>
+    <Condition Message="Windows Installer rollback must be available.">NOT RollbackDisabled</Condition>
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="InstallDir" Name="$(var.DriverName)">
+          <Component Id="Adapter" Guid="{ED28D824-41C6-436C-921D-1C80E9E4AA4E}" Win64="yes">
+            <File Id="AsioDll" KeyPath="yes" Source="dist\ftu-asio.dll" />
+            <RegistryKey Root="HKLM" Key="SOFTWARE\Classes\CLSID\$(var.ClassId)">
+              <RegistryValue Type="string" Value="$(var.DriverName)" />
+              <RegistryKey Key="InprocServer32">
+                <RegistryValue Type="string" Value="[#AsioDll]" />
+                <RegistryValue Name="ThreadingModel" Type="string" Value="Apartment" />
+              </RegistryKey>
+            </RegistryKey>
+            <RegistryKey Root="HKLM" Key="SOFTWARE\ASIO\$(var.DriverName)">
+              <RegistryValue Name="CLSID" Type="string" Value="$(var.ClassId)" />
+              <RegistryValue Name="Description" Type="string" Value="$(var.DriverName)" />
+            </RegistryKey>
+          </Component>
+          <Component Id="Engine" Guid="{E423FCED-8DC9-450A-8FEE-37EA6EEBC9BC}" Win64="yes">
+            <File Id="EngineDll" KeyPath="yes" Source="dist\ftu-asio-engine.dll" />
+            <CreateFolder />
+            <CopyFile Id="LocalRuntime" SourceProperty="FtuRuntimeSource" DestinationDirectory="InstallDir"
+                      DestinationName="libusbK.dll" Delete="no" />
+            <RemoveFile Id="RemovePrivateRuntime" Name="libusbK.dll" On="uninstall" />
+          </Component>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="Driver" Title="$(var.DriverName)" Level="1" Absent="disallow">
+      <ComponentRef Id="Adapter" />
+      <ComponentRef Id="Engine" />
+    </Feature>
+
+    <Binary Id="Checks" SourceFile="target\setup\checks.dll" />
+    <CustomAction Id="CheckSetup" BinaryKey="Checks" DllEntry="CheckSetup" Execute="immediate" Return="check" />
+    <CustomAction Id="VerifyCopy" BinaryKey="Checks" DllEntry="VerifyCopy"
+                  Execute="deferred" Impersonate="yes" Return="check" />
+    <InstallExecuteSequence>
+      <Custom Action="CheckSetup" After="InstallValidate" />
+      <Custom Action="VerifyCopy" After="InstallFiles">NOT Installed</Custom>
+    </InstallExecuteSequence>
+  </Product>
+</Wix>

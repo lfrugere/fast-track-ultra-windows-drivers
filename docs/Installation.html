@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install and remove Fast Track Ultra ASIO 0.1.0</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f8;color:#182b40;font:17px/1.53 "Segoe UI",sans-serif}
+main{max-width:860px;margin:2em auto;background:white;border-top:6px solid #19755b;padding:clamp(20px,5vw,56px)}
+header{border-bottom:1px solid #cad7e4;padding-bottom:1.6em}
+header p:first-child,h3{color:#17624f;font-weight:650}
+h1,h2,h3{line-height:1.2}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);margin:.35em 0}
+h2{font-size:1.4em;margin-top:1.6em}
+h3{font-size:1.05em;margin-bottom:.3em}
+a{color:#15598c;text-underline-offset:.2em}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+aside{background:#fff5da;border-left:4px solid #ba7500;padding:1em;margin:1.2em 0}
+img{display:block;width:100%;height:auto;margin:1.3em 0}
+li{margin:.5em 0}
+ol,ul{padding-left:1.45em}
+dt{font-weight:650;margin-top:1em}
+dd{margin:.25em 0}
+code{font-size:.92em;overflow-wrap:anywhere}
+footer{border-top:1px solid #cad7e4;margin-top:2em;padding-top:1em;font-size:.84em}
+@media print{body{background:white;font-size:10.5pt}main{padding:0;margin:0;max-width:none}nav{display:none}h2,h3,dt{break-after:avoid}li,dd,aside{break-inside:avoid}#remove{break-before:page}img{max-width:135mm}a{color:inherit}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p>WINDOWS 11 x64 &nbsp; / &nbsp; EXPERIMENTAL DRIVER &nbsp; / &nbsp; v0.1.0</p>
+<h1>Fast Track Ultra ASIO</h1>
+<p>Installation and removal guide for the original M-Audio desktop interface.</p>
+<img src="assets/fast-track-ultra.svg" alt="Desktop Fast Track Ultra. Instrument 1 is on the left. The two headphone jacks are on the right.">
+<nav aria-label="Guide"><a href="#usb">USB setup</a><a href="#install">Install ASIO</a><a href="#test">Check the sound</a><a href="#remove">Uninstall</a><a href="#help">Troubleshoot</a></nav>
+</header>
+<aside><strong>Use only the desktop Fast Track Ultra.</strong> The Ultra 8R and other models are unsupported. Close audio apps, lower headphone and monitor levels and power on just one unit.</aside>
+<h2 id="usb">1. Check USB before installing ASIO</h2>
+<p>In Device Manager, open the Fast Track Ultra's <strong>Properties → Details → Hardware Ids</strong>. Find <code>USB\VID_0763&amp;PID_2080&amp;MI_00</code>. Under <strong>Details → Service</strong>, check for <strong>libusbK</strong>. If it is already working, <a href="#install">skip Zadig</a>. A reconnect or ASIO update normally needs no USB changes.</p>
+<h3>First USB setup with Zadig</h3>
+<p>Use Zadig to install the libusbK USB driver on your PC. Zadig is distributed separately and can add a <a href="https://github.com/pbatard/libwdi/wiki/Certification-Practice-Statement">local certificate</a> to Windows trust stores. Replacing an existing USB driver can stop other applications from using it. Save the original driver details first.</p>
+<ol>
+<li><a href="https://zadig.akeo.ie/">Download Zadig from its official site (zadig.akeo.ie)</a>. Run the downloaded file directly and approve the administrator prompt. Zadig itself needs no installation. Choose <strong>Options → List All Devices</strong>.</li>
+<li>Find Fast Track Ultra <strong>Interface 0</strong>. Verify all three USB ID fields below. Stop if any field differs or is blank. Never select the USB composite parent or another interface.</li>
+</ol>
+<aside><strong>USB ID</strong> &nbsp; <code>0763</code> (vendor) &nbsp; <code>2080</code> (product) &nbsp; <code>00</code> (interface)</aside>
+<ol start="3">
+<li>Choose <strong>libusbK</strong> and click <strong>Install Driver</strong>. Use <strong>Replace Driver</strong> only if you intend to replace the current driver on that exact function.</li>
+<li>Close Zadig. Confirm that Interface 0 now uses libusbK without a warning in Device Manager. If blocked, stop. Keep signature enforcement, Secure Boot and memory integrity enabled.</li>
+</ol>
+<h2 id="install">2. Install ASIO</h2>
+<ol>
+<li>Right-click the ZIP in File Explorer, choose <strong>Extract All</strong> and open the extracted folder.</li>
+<li>Double-click <strong>Install.cmd</strong> (shown as <strong>Install</strong> if extensions are hidden). Press <strong>Y</strong> to continue or <strong>N</strong> to cancel.</li>
+<li>Approve the Windows administrator prompt only if you trust this build. The experimental installer is unsigned. If Windows or your organization blocks it, stop. Leave security settings unchanged.</li>
+<li>Wait for the confirmation. Restart Windows only if prompted. Reopen your 64-bit audio application.</li>
+</ol>
+<p>Setup installs the two driver DLLs and a verified private copy of the libusbK runtime under <code>Program Files\Fast Track Ultra ASIO 0.1.0</code>. It registers the driver for all users. You need no programming tools, launcher or background service.</p>
+<h2 id="test">3. Check the sound</h2>
+<p>Select <strong>Fast Track Ultra ASIO 0.1.0</strong>. An entry named <strong>Fast Track Ultra ASIO</strong> without the version belongs to the earlier prototype. Use only one audio application at a time.</p>
+<h3>Waveform · record and monitor</h3>
+<ol>
+<li>Open <strong>Settings → Audio Devices</strong>. Use <strong>ASIO</strong> as the device type. Choose the versioned driver and check <strong>48000 Hz</strong> and <strong>96 samples</strong>.</li>
+<li>Plug the guitar into front input 1 and select the front source. Assign <strong>Instrument 1</strong> to a mono track, enable software monitoring and use outputs 1/2.</li>
+<li>Connect headphones to jack 1. Play a few notes, raise the headphone level slowly and watch the input meter. Record a short take. Mute the strings and play it back.</li>
+</ol>
+<h3>OpenMPT · playback</h3>
+<p>Close Waveform. In 64-bit OpenMPT, open <strong>Setup → Sound Card</strong>, select the versioned ASIO driver at 48000 Hz and apply the change. Play a known file through channels 1/2.</p>
+<h2 id="remove">4. Uninstall ASIO</h2>
+<ol>
+<li>Close audio applications. The interface may be disconnected.</li>
+<li>Go to <strong>Settings → Apps → Installed apps</strong>. Find <strong>Fast Track Ultra ASIO 0.1.0</strong>, open its menu and choose <strong>Uninstall</strong>. Alternatively, double-click <strong>Uninstall.cmd</strong> in the extracted folder and press <strong>Y</strong>.</li>
+<li>Confirm the Windows prompt. Reopen your audio app and rescan its devices. The entry ending in <strong>0.1.0</strong> should be gone. An older driver can still appear.</li>
+</ol>
+<p>ASIO removal leaves the current USB driver, Zadig certificates, shared libraries, prototype and recordings in place. It does not undo a driver replacement made with Zadig. To return to the prototype, select its unversioned ASIO entry. You may delete the extracted ZIP folder after setup.</p>
+<h2 id="help">Troubleshooting</h2>
+<dl>
+<dt>Setup cannot find the device</dt>
+<dd>Check power and USB, then open Device Manager. The desktop device must be working with libusbK on function <code>MI_00</code>. Under Properties → Details → Hardware Ids, look for <code>USB\VID_0763&amp;PID_2080&amp;MI_00</code>. If the USB driver is missing, review <a href="#usb">USB setup</a>. If libusbK is already active, reconnect the device and retry before considering any USB changes. Do not change the USB composite parent.</dd>
+<dt>Setup needs libusbK.dll</dt>
+<dd>Setup looks beside the MSI, in Windows System32 and beside the registered prototype. If no verified copy is found, obtain the original version 3.1.0.0 binary archive from the <a href="https://sourceforge.net/projects/libusbk/files/">libusbK project</a>. Extract <code>bin\dll\amd64\libusbK.dll</code> beside <code>FTU-ASIO-x64.msi</code> and retry. Do not download loose DLLs from other sites or replace anything in Windows folders.</dd>
+<dt>No driver in the Windows sound menu</dt>
+<dd>Version 0.1.0 is for 64-bit ASIO applications. It adds no system audio device or MIDI port. Restart the app, rescan its audio devices and check that another app has not opened the interface.</dd>
+<dt>Low level or two guitar signals</dt>
+<dd>Playback includes about 12 dB of attenuation. Start at low volume. If muting software monitoring still leaves a dry guitar signal, direct hardware monitoring may be active. This driver leaves mixer routing unchanged.</dd>
+<dt>Setup reports a conflict or stops</dt>
+<dd>Check whether this version is already listed in Installed apps. Avoid deleting files or registry entries by hand. Keep the error number. The launchers write a log in your Windows temporary folder. Remove private paths before sharing an excerpt with the <a href="https://github.com/lfrugere/fast-track-ultra-windows-drivers/issues">project</a>.</dd>
+</dl>
+<footer>Independent community project. Guide and front panel illustration © Fast Track Ultra for Windows contributors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Project code is licensed under GPL-3.0-only. Links to external sites require internet access.</footer>
+</main>
+</body>
+</html>

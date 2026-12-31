@@ -8,7 +8,7 @@ An independent community project to keep the **original Fast Track Ultra** worki
 
 *Desktop model · USB `0763:2080`*
 
-> **Planning stage.** This repository contains documentation only. There is no driver or installer to download yet. The [prototype results](#prototype-results) below come from a separate Windows 11 setup.
+> **In development.** An experimental Windows x64 installer can be built from source. No release has shipped yet. The [prototype results](#prototype-results) below come from a separate Windows 11 setup.
 
 ## Is this your interface?
 
@@ -16,16 +16,22 @@ In Windows Device Manager, open the device's **Properties → Details → Hardwa
 
 This project covers only the **desktop Fast Track Ultra**. The rackmount Ultra 8R, Fast Track Pro, C400 and C600 are outside its scope. Windows 11 x64 is the first target. Support for other Windows versions is undecided. Linux and macOS are outside the project scope.
 
+## Install the experimental ASIO build
+
+Read the [installation guide](docs/installation.md) first. For first-time USB setup, [download Zadig from its official site](https://zadig.akeo.ie/). This portable tool is distributed separately. Run it directly to install **libusbK on Interface 0 only** (USB ID `0763 / 2080 / 00`). Skip Zadig if libusbK already works. Leave the USB composite parent unchanged.
+
+Extract the test ZIP and double-click **Install.cmd**. Setup checks the device and x64 libusbK runtime. It leaves USB drivers and trust stores unchanged. Select **Fast Track Ultra ASIO 0.1.0** in your 64-bit audio app. No development tools are required.
+
 ## Project status
 
-**First release planned — v0.1.0, ASIO driver only.** MIDI follows in v0.2.0. The [roadmap](ROADMAP.md) targets a community release in v0.5.0 and simultaneous ASIO and Windows Audio in v1.0.0.
+**[v0.1.0](docs/releases/v0.1.0.md) is in development and focuses on ASIO.** MIDI follows in v0.2.0. The [roadmap](ROADMAP.md) targets a community release in v0.5.0 and simultaneous ASIO and Windows Audio in v1.0.0.
 
 | Area | Status |
 | --- | --- |
-| Windows x64 build | No automated build configured yet |
-| Automated tests | No test suite configured yet |
+| Windows x64 build | [Native Windows build instructions](docs/build.md) and [GitHub Actions workflow](.github/workflows/build.yml) |
+| Automated tests | Rust packet and ABI tests, Windows ASIO adapter, USB discovery and installer checks |
 | Hardware testing | [Separate prototype tested in Waveform](#prototype-results) |
-| Releases | No driver or installer published |
+| Releases | No release yet. Publishing a release or pre-release triggers the Windows build and attaches the installer ZIP and SHA-256 checksum. |
 
 <!--
 Update the scope, status and test results as the project evolves.
@@ -40,6 +46,10 @@ On one Windows 11 PC, Waveform recognized **eight ASIO inputs and eight outputs*
 The prototype used libusbK to communicate with the interface. To keep playback synchronized with the hardware clock, it matched the number of audio frames in each outgoing USB packet (`0x01`) to the corresponding incoming packet (`0x81`).
 
 We still need to verify every physical channel, including S/PDIF, and measure end-to-end latency with an analog loopback cable. The 96-sample buffer represents 2 ms of audio at 48 kHz. The full round trip takes longer.
+
+## Development
+
+Run `scripts\check.cmd --tests-only` from the repository root in Command Prompt with the portable Windows toolchain configured. See the [build guide](docs/build.md) for prerequisites, test coverage and limitations.
 
 ## Architecture
 

@@ -1,0 +1,79 @@
+FAST TRACK ULTRA ASIO 0.1.0
+Experimental Windows 11 x64 build
+
+Open Installation.html for the illustrated guide. You can print it from
+any browser. No internet connection is needed to read the guide.
+
+Before you start
+----------------
+Use the desktop M-Audio Fast Track Ultra, not the Ultra 8R.
+Close Waveform, OpenMPT and any other audio application.
+Turn down your headphones and monitors, connect the interface and power it on.
+
+USB setup with Zadig (normally once per PC)
+-------------------------------------------
+If libusbK already works on Interface 0, skip to Install.
+In Device Manager check Properties > Details > Hardware Ids for
+USB\VID_0763&PID_2080&MI_00 and check Service for libusbK.
+
+Zadig is a separate portable tool. Use it to install libusbK on your PC.
+The ASIO ZIP does not include Zadig. Read Installation.html first.
+
+1. Download Zadig from https://zadig.akeo.ie/ and run the file directly.
+   Approve the administrator prompt. Select Options > List All Devices.
+2. Select Fast Track Ultra Interface 0. Check USB ID 0763 / 2080 / 00.
+   Stop if any field differs or is blank. Never select the composite parent.
+3. Select libusbK and choose Install Driver. Replace Driver can break
+   access for other applications. Use it only for an intentional change
+   to this exact interface. Zadig can add a local trust certificate.
+4. Close Zadig. Confirm that Interface 0 uses libusbK without warnings
+   in Device Manager. If Windows blocks it, leave protections enabled
+   and stop. No custom GUID or development tools are required.
+
+Install
+-------
+1. Right-click the ZIP and choose Extract All.
+2. Open the extracted folder and double-click Install.cmd.
+3. Press Y to confirm. Approve Windows' administrator prompt only if you
+   trust the source. This experimental build is unsigned. If Windows blocks
+   it, stop. Do not disable any security settings.
+4. Open your 64-bit audio app. Select ASIO and then Fast Track Ultra ASIO
+   0.1.0. A previous Fast Track Ultra ASIO entry is a different driver.
+
+Try your guitar
+---------------
+Use 48000 Hz and 96 samples. In Waveform, select Instrument 1 on a mono
+track, enable software monitoring and route the track to outputs 1 and 2.
+Raise headphones 1 slowly. Playback has about 12 dB of headroom built in.
+Mute software monitoring briefly. If you still hear a dry guitar signal,
+hardware monitoring may already be active. Setup leaves mixer settings alone.
+Use one audio application at a time. This release adds no Windows sound
+device, MIDI ports or background service.
+
+Remove
+------
+Close audio applications. Open Settings > Apps > Installed apps, find
+Fast Track Ultra ASIO 0.1.0 and choose Uninstall. Alternatively, double-click
+Uninstall.cmd in the extracted folder. The interface may be unplugged.
+The USB driver, Zadig certificates and earlier ASIO registrations stay
+in place. Removing ASIO does not undo changes made with Zadig.
+
+If setup stops
+--------------
+* Device unavailable: connect one supported unit. In Device Manager check
+  that it is working with libusbK on USB function MI_00. A yellow warning
+  needs attention before ASIO can work.
+* Missing runtime: setup looks for the verified x64 libusbK 3.1.0.0 DLL
+  beside the MSI, in Windows System32 or beside a registered prototype.
+  If needed, use the original libusbK 3.1.0.0 binary archive linked below.
+  Copy only bin/dll/amd64/libusbK.dll beside the MSI and try again.
+  Never download individual DLLs from third-party download sites.
+* Conflict: do not delete registry entries or driver files by hand. Check
+  Installed apps for version 0.1.0. Close audio apps before removing it.
+* For other failures, note the error number. Setup logs may include personal
+  paths. Remove identifying details before sharing an excerpt.
+
+Project and support
+https://github.com/lfrugere/fast-track-ultra-windows-drivers
+libusbK project downloads
+https://sourceforge.net/projects/libusbk/files/

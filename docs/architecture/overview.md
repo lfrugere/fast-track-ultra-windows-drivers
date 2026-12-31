@@ -2,7 +2,7 @@
 
 [Project home](../../README.md) · [Roadmap](../../ROADMAP.md) · [Component contracts](components.md) · [Repository layout](repository-structure.md) · [Decision records](../decisions/README.md)
 
-**Design stage.** This document describes the intended product. A separate prototype demonstrated the audio and MIDI paths on one PC. This repository has no implementation or installer yet.
+**In development.** This document describes the intended product. A separate prototype demonstrated the audio and MIDI paths on one PC. The initial [ASIO implementation](../build.md) is under development. Hardware validation and packaging are pending.
 
 ## What happens when a musician turns the interface on?
 

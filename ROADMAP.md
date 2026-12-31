@@ -2,13 +2,13 @@
 
 [Project home](README.md) · [Architecture](docs/architecture/overview.md) · [Decisions](docs/decisions/README.md) · [Test strategy](docs/testing/strategy.md)
 
-**Planning stage.** The first release is the ASIO driver alone. The [prototype results](docs/testing/strategy.md#evidence-from-the-separate-prototype) are our baseline. No release has shipped yet.
+**In development.** The [first release](docs/releases/v0.1.0.md) covers the ASIO driver alone. The [prototype results](docs/testing/strategy.md#evidence-from-the-separate-prototype) are our baseline. No release has shipped yet.
 
 **v1.0.0 goal — multiclient audio.** Record guitar in Waveform through ASIO and hear it alongside a browser backing track on the same headphones. Keep MIDI running and the optional panel closed. Starting or stopping one application must leave the others playing.
 
 ## From ASIO to the community release
 
-- [ ] **v0.1.0 — ASIO driver only.** Build with [Podman](docs/decisions/0004-containerized-builds.md). In Waveform, verify 8 inputs and 8 outputs at 48 kHz with 96 samples per channel, [0x81 synchronization](docs/decisions/0003-implicit-feedback.md) and the existing safety margin. Record, monitor through an effect and replay without a service, MIDI bridge or panel.
+- [ ] **v0.1.0 — ASIO driver only.** Verify [Zadig setup](docs/installation.md#set-up-usb-with-zadig) and detection of existing libusbK installations. Build with [native Windows tools](docs/decisions/0011-native-windows-builds.md). In Waveform, verify 8 inputs and 8 outputs at 48 kHz with 96 samples per channel, [0x81 synchronization](docs/decisions/0003-implicit-feedback.md) and the existing safety margin. Record, monitor through an effect and replay without a service, MIDI bridge or panel.
 - [ ] **v0.2.0 — Automatic MIDI.** Verify [port availability](docs/decisions/0006-plug-and-play.md) at boot, hot plug, resume and reconnect in a standard user session. Run DIN loopback during playback. Confirm that MIDI failure leaves ASIO running.
 - [ ] **v0.3.0 — Optional panel and mixer.** Test meters, direct monitoring, independent headphone mixes, the 16 × 8 matrix, effects, presets and [safe gain restoration](docs/decisions/0007-mixer-ownership.md). Close the panel without interrupting audio or MIDI.
 - [ ] **v0.4.0 — Hardware qualification.** Test analog routes, S/PDIF clock recovery and 44.1, 48, 88.2 and 96 kHz. Publish supported configurations, physical round-trip latency and sustained duplex results. Evaluate Windows endpoint and signing options early.

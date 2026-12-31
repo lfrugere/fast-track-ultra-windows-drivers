@@ -1,6 +1,6 @@
 # ADR 0004 — Build in disposable Podman containers
 
-**Status** — Accepted · [Decision index](README.md)
+**Status** — Superseded by [ADR 0011](0011-native-windows-builds.md) · [Decision index](README.md)
 
 ## Context
 

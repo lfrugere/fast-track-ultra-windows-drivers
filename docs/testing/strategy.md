@@ -4,7 +4,7 @@
 
 ## Evidence from the separate prototype
 
-These results describe a single desktop Fast Track Ultra on Windows 11. They are comparison points for the migration. No tests in this repository have run yet.
+These results describe a single desktop Fast Track Ultra on Windows 11. They are comparison points for the migration. The [automated checks](../build.md) cover the new implementation separately.
 
 | Observation | Result | Limit |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ These results describe a single desktop Fast Track Ultra on Windows 11. They are
 | MIDI | Round-trip notes, clock, fragmented SysEx and interleaved real-time bytes. Keep the conservative four-byte USB event writes until longer transfers are qualified. |
 | Lifecycle | Feed duplicate arrival notifications, stale completions and rapid removal/reconnect. Verify idempotent cleanup and rejection of obsolete mixer commands. |
 
-Run pure logic checks in the container. Cross-compile the Windows artifacts there. Run Windows-specific loader, registration and host checks in an isolated Windows environment. Keep installation tests off routine developer builds.
+Build and run the logic, loader and adapter checks on Windows x64. Reserve registration checks for an isolated Windows environment. Keep installation tests off routine developer builds.
 
 ## Physical qualification
 
